@@ -285,11 +285,11 @@ def build_report_html(
             "<table><tr><th>Status</th><th>Tonic (Sa)</th><th>Primary Candidate</th><th>Tradition</th><th>Supervised Status</th></tr>"
             f"<tr><td>{_esc(rg.display_status)}</td><td>{rg.tonic.estimated_tonic_hz or 'N/A'} Hz (rel={rg.tonic.reliability_score:.2f})</td>"
             f"<td>{_esc(cand.name_en if cand else 'None')}</td><td>{_esc(cand.tradition if cand else 'N/A')}</td>"
-            f"<td>{_esc(rg.supervised_model_status)}</td></tr></table>"
+            f"<td>{_esc(rg.supervised_classifier_status)}</td></tr></table>"
         )
         if rg.segments:
             seg_rows = "".join(
-                f"<tr><td>{sg.start_sec:.1f}–{sg.end_sec:.1f}s</td><td>{_esc(sg.primary_candidate)}</td><td>{_esc(sg.tradition)}</td><td>{sg.score:.3f}</td></tr>"
+                f"<tr><td>{sg.start_sec:.1f}–{sg.end_sec:.1f}s</td><td>{_esc(sg.primary_candidate)}</td><td>{_esc(sg.tradition)}</td><td>{f'{sg.score:.3f}' if sg.score is not None else 'N/A'}</td></tr>"
                 for sg in rg.segments[:12]
             )
             parts.append(f"<table><tr><th>Window</th><th>Candidate</th><th>Tradition</th><th>Match Score</th></tr>{seg_rows}</table>")

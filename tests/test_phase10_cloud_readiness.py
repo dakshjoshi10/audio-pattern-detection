@@ -143,6 +143,46 @@ def test_standalone_excel_batch_and_archive_roundtrip(temp_storage, sine_440_wav
     assert restored.metadata.title == "Cloud Export Test"
 
 
+def test_raag_pdf_and_excel_exporters_handle_populated_raag(temp_storage):
+    import io
+    import numpy as np
+    import soundfile as sf
+    from reports.pdf_exporter import generate_pdf_report
+
+    sr = 22050
+    t = np.linspace(0, 4.0, int(4.0 * sr), endpoint=False)
+    freqs = [261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25]
+    sig = np.zeros_like(t)
+    seg = len(t) // len(freqs)
+    for i, f in enumerate(freqs):
+        s = i * seg
+        e = (i + 1) * seg if i < len(freqs) - 1 else len(t)
+        sig[s:e] = 0.28 * np.sin(2 * np.pi * f * t[s:e]) + 0.08 * np.sin(2 * np.pi * 130.81 * t[s:e])
+    buf = io.BytesIO()
+    sf.write(buf, sig.astype(np.float32), sr, format="WAV")
+
+    service = AudioIntelligenceService(session_id=temp_storage.session_id, config=temp_storage.config)
+    opts = AnalysisOptions(
+        execution_profile="cloud_lightweight",
+        enable_mood=False,
+        enable_genre=False,
+        enable_instruments=False,
+        enable_embeddings=False,
+    )
+    report, _ = service.analyze_upload(
+        file_bytes=buf.getvalue(),
+        filename="yaman_export.wav",
+        title="Yaman Export Check",
+        rights_confirmed=True,
+        options=opts,
+    )
+    assert report.raag_intelligence.status in {ModuleStatus.COMPLETED, ModuleStatus.PARTIAL}
+    xlsx_bytes = generate_excel_report(report)
+    assert xlsx_bytes[:2] == b"PK" and len(xlsx_bytes) > 1000
+    pdf_bytes = generate_pdf_report(report, ui_language="en")
+    assert pdf_bytes[:4] == b"%PDF" and len(pdf_bytes) > 5000
+
+
 def test_gitignore_contains_mandatory_privacy_exclusions():
     gitignore_path = Path(__file__).resolve().parent.parent / ".gitignore"
     text = gitignore_path.read_text(encoding="utf-8")

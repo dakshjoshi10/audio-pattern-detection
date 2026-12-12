@@ -2,11 +2,11 @@
 
 - **Test Runner:** `pytest 8.4.2`
 - **Python Environment:** `Python 3.11.15` (`.venv` full local + isolated lightweight `requirements.txt` venv) on `macOS` (`darwin`)
-- **Latest Post-Phase-10 Standalone + Local AI Run:** `.venv/bin/pytest -v --ignore=tests/test_phase8_platform.py`
-  - **Result Summary:** **`54` passed, `0` failed, `0` skipped** in **`75.84 s` (`0:01:15`)**
-- **Latest Minimal Cloud `requirements.txt` Verification (`Python 3.11.15` without `torch`/`transformers`/`faster-whisper`/`ctranslate2`):**
-  - `pytest -v tests/test_phase10_cloud_readiness.py` -> **`5` passed, `0` failed** in **`3.52 s`** (verifies `APP_MODE=standalone` default, `cloud_lightweight` default, all 13 pages importable, graceful missing-neural fallback across pipeline + source separation, Excel/batch/archive export roundtrip, and mandatory `.gitignore` exclusions).
-  - Non-backend suite (`49` Phase 1–7 tests) in minimal `requirements.txt` env -> **`39` passed, `10` failed** (solely the 10 tests explicitly asserting live PyTorch AST/CLAP/HDemucs/Faster-Whisper/NLLB/XLM-R inference when `requirements-advanced.txt` is omitted).
+- **Latest Post-Fix Standalone + Local AI Run:** `.venv/bin/pytest -v --ignore=tests/test_phase8_platform.py`
+  - **Result Summary:** **`55` passed, `0` failed, `0` skipped** in **`78.68 s` (`0:01:18`)**
+- **Latest Clean Isolated Cloud `requirements.txt` Verification (`Python 3.11.15`, `74` packages resolved, zero `torch`/`transformers`/`faster-whisper`/`pytest`/`flask`):**
+  - `uv pip check`: All `74` installed packages compatible (`0` conflicts). Compiled packages (`numpy==2.2.6`, `scipy==1.15.3`, `librosa==0.11.0`, `numba==0.68.1`, `llvmlite==0.50.0`, `scikit-learn==1.9.1`, `soundfile==0.13.1`, `soxr==1.2.0`, `pandas==2.3.3`, `pyarrow==26.0.1`, `pillow==13.0.0`, `psutil==7.2.2`, `weasyprint==70.0`, `streamlit==1.68.0`) verified against `x86_64-manylinux_2_28` `cp311` binary wheels via `--no-build`.
+  - Isolated `AppTest` + E2E Yaman DSP/Pitch/Quality/Raag/Wellness + PDF/Excel/Batch Excel verification (macOS ARM64): **All `13` pages rendered with `0` exceptions** (`startup=0.66 s`, `pipeline=3.28 s`, `rss_startup=205.2 MB`, `rss_peak=448.2 MB`, `pdf=77,016 B`, `xlsx=22,268 B`).
 - **Previous Phase 8 Full-Platform Run (`.venv/bin/pytest -v` against local PostgreSQL `audio_pattern_detection_test` + Redis `127.0.0.1:6379`):** **`55` passed, `0` failed, `0` skipped** in **`92.74 s` (`0:01:32`)**
 
 ## Phase 10 Cloud Readiness Test Cases Added (`tests/test_phase10_cloud_readiness.py`)
@@ -17,6 +17,7 @@
 | `test_all_13_standalone_pages_importable` | PASSED | Imports all 13 standalone Streamlit page modules and verifies callable `render()` without Flask/SQLAlchemy/PyTorch dependencies |
 | `test_graceful_fallback_when_neural_packages_missing` | PASSED | Blocks `torch`, `torchaudio`, `transformers`, `faster_whisper`, and `ctranslate2`; verifies clean `ModelUnavailableError`, uninterrupted DSP/Quality/Pitch/Wellness pipeline completion, and clean separation fallback |
 | `test_standalone_excel_batch_and_archive_roundtrip` | PASSED | Verifies standalone single & batch `.xlsx` workbooks (`generate_excel_report`, `generate_batch_excel_report`) and Pydantic JSON archive roundtrip |
+| `test_raag_pdf_and_excel_exporters_handle_populated_raag` | PASSED | Verifies PDF (`WeasyPrint`) and Excel (`OpenPyXL`) exports on populated Raag analyses (`supervised_classifier_status`, `swara`, and optional segment scores) |
 | `test_gitignore_contains_mandatory_privacy_exclusions` | PASSED | Verifies `.gitignore` excludes `.venv/`, `.env`, `Audio_Pattern_Detection_Simple_Design.docx`, `data/private_storage/`, `data/datasets/`, `tmp/`, `*.wav`, and `*.safetensors` |
 
 ## Phase 8 Integration Test Cases Added (`tests/test_phase8_platform.py`)

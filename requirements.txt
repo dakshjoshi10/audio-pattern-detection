@@ -1,20 +1,22 @@
-# Lightweight Streamlit Community Cloud Requirements (CPU / Linux compatible, < 500 MB RAM target)
+# Lightweight Streamlit Community Cloud Requirements (Target: Python 3.11 on Linux x86-64)
+# IMPORTANT: Manually select Python 3.11 in Streamlit Community Cloud -> Advanced settings.
 # Optional heavy neural models (PyTorch, Transformers, HDemucs, Faster-Whisper) live in requirements-advanced.txt.
 # Optional Phase 8 server infrastructure (Flask, PostgreSQL, Redis, Celery) lives in requirements-backend.txt.
-streamlit>=1.38.0,<2.0.0
-numpy>=1.26.0,<2.3.0
+streamlit>=1.38.0,<1.70.0
+numpy>=1.26.4,<2.3.0
 scipy>=1.11.0,<1.16.0
 librosa>=0.10.2,<0.12.0
+numba>=0.59.0,<0.70.0
+scikit-learn>=1.3.0,<2.0.0
 soundfile>=0.12.1,<0.14.0
 pyloudnorm>=0.1.1,<0.2.0
 pandas>=2.1.0,<2.4.0
 plotly>=5.22.0,<6.1.0
 pydantic>=2.7.0,<3.0.0
 python-dotenv>=1.0.1,<2.0.0
-pillow>=10.0.0
+pillow>=10.3.0,<14.0.0
 openpyxl>=3.1.5,<4.0.0
-weasyprint>=63.0
-langid>=1.1.6
-psutil>=5.9.0
+weasyprint>=63.0,<71.0
+langid>=1.1.6,<1.2.0
+psutil>=5.9.0,<8.0.0
 requests>=2.32.0,<3.0.0
-pytest>=8.2.0,<9.0.0

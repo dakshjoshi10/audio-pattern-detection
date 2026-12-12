@@ -200,18 +200,18 @@ def generate_excel_report(
             rc_rows.append([idx, c.raag_id, c.name_en, c.tradition, c.score, c.score_type, rg.tonic.estimated_tonic_hz or "N/A", rg.tonic.reliability_score])
         _style_sheet(ws_rc, rc_rows)
 
-        if rg.swara_analysis.swara_occupancy_pct:
+        if rg.swara.swara_occupancy_pct:
             ws_sw = wb.create_sheet("Swara Analysis")
             sw_rows: list[list[Any]] = [["Swara", "Occupancy %", "Mean Duration (s)"]]
-            for sw, pct in rg.swara_analysis.swara_occupancy_pct.items():
-                sw_rows.append([sw, pct, rg.swara_analysis.swara_mean_duration_sec.get(sw, 0.0)])
+            for sw, pct in rg.swara.swara_occupancy_pct.items():
+                sw_rows.append([sw, pct, rg.swara.swara_mean_duration_sec.get(sw, 0.0)])
             _style_sheet(ws_sw, sw_rows)
 
         if rg.segments:
             ws_rs = wb.create_sheet("Raag Segments")
             rs_rows: list[list[Any]] = [["Start (s)", "End (s)", "Candidate", "Tradition", "Score", "Status", "Uncertainty"]]
             for sg in rg.segments:
-                rs_rows.append([sg.start_sec, sg.end_sec, sg.primary_candidate, sg.tradition, sg.score, sg.status, sg.uncertainty_note])
+                rs_rows.append([sg.start_sec, sg.end_sec, sg.primary_candidate, sg.tradition, sg.score if sg.score is not None else "N/A", sg.status, sg.uncertainty_note])
             _style_sheet(ws_rs, rs_rows)
 
     if include_lyrics and "lyrics" in secs and report.lyrics_transcription.active_segments:

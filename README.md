@@ -65,7 +65,8 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) and [docs/LOCAL_SETUP.md](docs/LOCA
 
 ## Streamlit Community Cloud Deployment
 - **Execution Mode:** `APP_MODE=standalone` (`cloud_lightweight` profile)
-- **Entrypoint:** `app.py` (`Python 3.11`, dependencies from [requirements.txt](requirements.txt) and [packages.txt](packages.txt))
+- **Entrypoint:** `app.py` (dependencies from [requirements.txt](requirements.txt) and [packages.txt](packages.txt))
+- **Python Version (Manual Selection Required):** Open **Advanced settings** on Streamlit Community Cloud and select **Python `3.11`**. Do **not** rely on `.python-version` or `runtime.txt`; leaving Streamlit Cloud on its default Python `3.14+` causes NumPy/scientific source builds from `.tar.gz` instead of precompiled Linux x86-64 `cp311` wheels.
 - **Scientific & Validation Disclosure:** Pretrained neural audio/NLP models are optional and omitted from minimal cloud builds; in lightweight cloud deployments, DSP signal analysis, rhythm/pitch estimation, audio quality metrics, tonic/Swara analysis, 40-Raag DTW reference matching, manual lyrics analysis, wellness evidence research, and PDF/Excel/JSON/CSV exports remain fully active while absent neural modules report `"Model unavailable"`. Supervised Raag classifier training (`training/`) remains marked `Model not configured` pending external annotated datasets (`Zenodo 7278505`).
 
 ## Documentation Index
