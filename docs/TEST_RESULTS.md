@@ -2,11 +2,13 @@
 
 - **Test Runner:** `pytest 8.4.2`
 - **Python Environment:** `Python 3.11.15` (`.venv` full local + isolated lightweight `requirements.txt` venv) on `macOS` (`darwin`)
-- **Latest Post-Fix Standalone + Local AI Run:** `.venv/bin/pytest -v --ignore=tests/test_phase8_platform.py`
-  - **Result Summary:** **`55` passed, `0` failed, `0` skipped** in **`78.68 s` (`0:01:18`)**
-- **Latest Clean Isolated Cloud `requirements.txt` Verification (`Python 3.11.15`, `74` packages resolved, zero `torch`/`transformers`/`faster-whisper`/`pytest`/`flask`):**
-  - `uv pip check`: All `74` installed packages compatible (`0` conflicts). Compiled packages (`numpy==2.2.6`, `scipy==1.15.3`, `librosa==0.11.0`, `numba==0.68.1`, `llvmlite==0.50.0`, `scikit-learn==1.9.1`, `soundfile==0.13.1`, `soxr==1.2.0`, `pandas==2.3.3`, `pyarrow==26.0.1`, `pillow==13.0.0`, `psutil==7.2.2`, `weasyprint==70.0`, `streamlit==1.68.0`) verified against `x86_64-manylinux_2_28` `cp311` binary wheels via `--no-build`.
-  - Isolated `AppTest` + E2E Yaman DSP/Pitch/Quality/Raag/Wellness + PDF/Excel/Batch Excel verification (macOS ARM64): **All `13` pages rendered with `0` exceptions** (`startup=0.66 s`, `pipeline=3.28 s`, `rss_startup=205.2 MB`, `rss_peak=448.2 MB`, `pdf=77,016 B`, `xlsx=22,268 B`).
+- **Latest Clean Isolated Cloud `requirements.txt` Verification (`Python 3.11.15`, `pip install --no-cache-dir -r requirements.txt` with `--only-binary` enforcement, zero `torch`/`transformers`/`faster-whisper`/`flask`):**
+  - `pip check`: `No broken requirements found` (`numpy==2.4.6`, `scipy==1.17.1`, `librosa==0.11.0`, `numba==0.68.1`, `llvmlite==0.50.0`, `scikit-learn==1.9.1`, `pandas==2.3.3`, `pyarrow==26.0.1`, `soundfile==0.13.1`, `soxr==1.2.0`, `pillow==13.0.0`, `psutil==7.2.2`, `weasyprint==70.0`, `streamlit==1.68.0`, plus pure-Python `pyloudnorm==0.1.1` and `langid==1.1.6`).
+  - `uv pip compile requirements.txt --python-platform x86_64-manylinux_2_28` resolved cleanly with precompiled binary wheels for **both** Python `3.11` (`75` packages) and Python `3.14` (`79` packages).
+  - Isolated `AppTest` + E2E Yaman DSP/Pitch/Quality/Raag/Wellness + PDF/Excel/Batch Excel verification (macOS ARM64): **All `13` pages rendered with `0` exceptions** (`startup=6.45 s`, `pipeline=14.04 s`, `rss_peak=655.2 MB`).
+  - Cloud-compatible pytest suite inside isolated `requirements.txt` env (`test_audio_loader`, `test_exports_pipeline`, `test_future_interfaces`, `test_phase5_raag`, `test_phase7_wellness`, `test_phase10_cloud_readiness`, `test_quality_analysis`, `test_rhythm_pitch`, `test_signal_analysis`): **`37 passed, 0 failed` in `42.00 s`**.
+- **Latest `.venv` Phase 10 Readiness Run (`.venv/bin/pytest -v tests/test_phase10_cloud_readiness.py`):** **`6 passed, 0 failed` in `6.21 s`**.
+- **Previous Full `.venv` Standalone + Local AI Run (`.venv/bin/pytest -v --ignore=tests/test_phase8_platform.py`):** **`55` passed, `0` failed, `0` skipped** in **`78.68 s` (`0:01:18`)**.
 - **Previous Phase 8 Full-Platform Run (`.venv/bin/pytest -v` against local PostgreSQL `audio_pattern_detection_test` + Redis `127.0.0.1:6379`):** **`55` passed, `0` failed, `0` skipped** in **`92.74 s` (`0:01:32`)**
 
 ## Phase 10 Cloud Readiness Test Cases Added (`tests/test_phase10_cloud_readiness.py`)
