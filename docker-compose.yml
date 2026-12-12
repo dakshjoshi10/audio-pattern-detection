@@ -1,0 +1,92 @@
+# Development orchestration for Full-Platform Mode (Phase 8)
+# Binds strictly to 127.0.0.1 loopback interfaces; not exposed publicly.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-apd_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-audio_pattern_detection}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - apd_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-apd_user} -d $${POSTGRES_DB:-audio_pattern_detection}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - apd_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  flask_api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    env_file: .env
+    environment:
+      APP_MODE: full_platform
+      FLASK_PORT: 5001
+    ports:
+      - "127.0.0.1:5001:5001"
+    volumes:
+      - apd_private_storage:/app/data/private_storage
+      - apd_model_cache:/var/cache/apd_models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/api/v1/ready')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  celery_worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    command: ["celery", "-A", "backend.celery_app.celery_app", "worker", "--loglevel=info", "--concurrency=1"]
+    env_file: .env
+    environment:
+      APP_MODE: full_platform
+    volumes:
+      - apd_private_storage:/app/data/private_storage
+      - apd_model_cache:/var/cache/apd_models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  streamlit_ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    env_file: .env
+    environment:
+      APP_MODE: full_platform
+      API_BASE_URL: http://flask_api:5001
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      flask_api:
+        condition: service_healthy
+
+volumes:
+  apd_pg_data:
+  apd_redis_data:
+  apd_private_storage:
+  apd_model_cache:

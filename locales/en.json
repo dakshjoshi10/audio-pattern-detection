@@ -1,0 +1,173 @@
+{
+  "app": {
+    "title": "Audio Pattern Detection",
+    "subtitle": "AI Music Intelligence & Wellness Platform",
+    "tagline": "Analyze music. Understand its patterns. Explore its possibilities.",
+    "phase_badge": "Phase 1–7 • DSP, AI, Vocals, Raag, Lyrics & Wellness Research",
+    "language_label": "Interface Language",
+    "active_track": "Active Track",
+    "no_track_selected": "No track uploaded in this session yet.",
+    "session_tracks": "Session Tracks",
+    "medical_disclaimer": "Educational & research audio analysis tool only. Not a medical device; never diagnoses, prevents, treats, or cures disease."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "upload": "Upload Music",
+    "library": "Music Library",
+    "audio_analysis": "Audio Analysis",
+    "mood_genre": "Mood & Genre",
+    "instruments": "Instrument Intelligence",
+    "vocals": "Vocal Intelligence",
+    "raag": "Raag Intelligence",
+    "lyrics": "Lyrics & Language",
+    "wellness": "Wellness Research",
+    "comparison": "Song Comparison",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "status": {
+    "completed": "Completed",
+    "partial": "Partial",
+    "not_configured": "Model not configured",
+    "not_yet_available": "Not yet available",
+    "unable_to_determine": "Unable to determine",
+    "disabled": "Disabled by user",
+    "failed": "Failed"
+  },
+  "upload": {
+    "header": "Upload & Validate Audio",
+    "subheader": "Upload MP3, WAV, FLAC, or M4A audio files for signal processing, Music AI, and optional Vocal Source Separation.",
+    "drop_label": "Select an audio recording",
+    "title_input": "Track Title (optional)",
+    "rights_checkbox": "I confirm I have appropriate rights to analyze this audio in this temporary session.",
+    "rights_required_warning": "Please confirm usage rights before analyzing the uploaded audio.",
+    "analyze_button": "Analyze Audio",
+    "limits_title": "Active Processing Profile",
+    "limits_body": "Max file size: {max_mb} MB • Max duration: {max_sec}s • Supported formats: MP3, WAV, FLAC, M4A • External APIs: Disabled",
+    "success_msg": "Analysis completed cleanly for '{title}' ({duration}s, {sr} Hz).",
+    "playback_header": "Audio Preview & Playback",
+    "ai_options_title": "Phase 3 & Phase 4 AI Profile and Module Options"
+  },
+  "dashboard": {
+    "header": "Music Intelligence Overview",
+    "subheader": "Real-time acoustic telemetry, spectral structure, mood, genre, instruments, vocals, and signal integrity.",
+    "kpi_tracks": "Analyzed Tracks",
+    "kpi_bpm": "Estimated Tempo",
+    "kpi_key": "Musical Key",
+    "kpi_quality": "Technical Quality Index",
+    "kpi_mood": "Top Acoustic Mood",
+    "kpi_genre": "Top Genre",
+    "quick_upload_cta": "Go to Upload Music to analyze a recording",
+    "recent_tracks": "Recent Session Analyses"
+  },
+  "library": {
+    "header": "Session Music Library",
+    "subheader": "Inspect, preview, switch active tracks, or permanently delete recordings and separated stems from your isolated session.",
+    "delete_track": "Delete Track, Stems & Temp Audio",
+    "clear_all": "Clear Entire Session",
+    "select_active": "Set as Active Track",
+    "empty": "Your session library is empty. Upload an audio recording to get started."
+  },
+  "analysis": {
+    "header": "Signal, Rhythm, Pitch & Quality Analysis",
+    "tab_overview": "Overview & Metadata",
+    "tab_waveform": "Waveform & Energy",
+    "tab_spectral": "Spectrogram & FFT",
+    "tab_timbre": "MFCC & Chroma",
+    "tab_rhythm": "Tempo & Rhythm",
+    "tab_pitch": "Pitch & Harmony",
+    "tab_quality": "Audio Quality"
+  },
+  "phase3": {
+    "mood_header": "Acoustic Mood, Genre & Listening Recommendations",
+    "mood_sub": "Pretrained AST / CLAP acoustic mood and genre classification paired with transparent heuristic context recommendations.",
+    "mood_section": "Acoustic Mood & Emotion",
+    "mood_timeline": "Segment-Level Mood Timeline",
+    "genre_section": "Multi-Label Genre Ranking",
+    "rec_section": "Listening Context Recommendations (Heuristic Suitability)",
+    "inst_header": "Instrument Intelligence",
+    "inst_sub": "Pretrained AudioSet instrument & instrument-family recognition with activity timelines and explicit ontology boundaries.",
+    "inst_timeline": "Segment-Level Instrument Activity Timeline",
+    "supported_labels": "Supported Labels in Active Model",
+    "unsupported_labels": "Unsupported Labels (Not Fabricated)",
+    "model_info": "Model Details & Limitations",
+    "similarity_section": "Audio Embedding & Cosine Similarity",
+    "similarity_disclaimer": "Audio similarity reflects acoustic or embedding cosine proximity only. It never implies common authorship, copying, or copyright infringement."
+  },
+  "phase4": {
+    "header": "Vocal Intelligence & Source Separation Studio",
+    "sub": "Neural 4-stem source separation (HDemucs), isolated vocal F0 & vibrato intelligence, and experimental pitch-correction evidence.",
+    "overview_title": "Vocal Overview",
+    "studio_title": "Source Separation Studio",
+    "pitch_title": "Vocal Pitch & Vibrato Intelligence",
+    "autotune_title": "Pitch-Correction Evidence Estimator (Experimental)",
+    "run_on_existing": "Run / Re-run Source Separation & Vocal Analysis on Active Track",
+    "artifact_warning": "Separated stems are neural estimates and are not a perfect reconstruction; they may contain accompaniment bleed or phase artifacts."
+  },
+  "phase5": {
+    "header": "Raag Intelligence & Indian Classical Music Analysis",
+    "sub": "Tonic (Sa) estimation, tonic-relative Swara & cent analysis, Pakad DTW matching, and experimental multiple-Raag segmentation.",
+    "overview_title": "Raag Overview",
+    "melodic_title": "Melodic & Swara Intelligence",
+    "ranking_title": "Raag Candidate Ranking (Reference-Based Experimental)",
+    "phrase_title": "Characteristic Phrase & Pakad Analysis",
+    "timeline_title": "Multiple-Raag Temporal Timeline (Experimental)",
+    "catalog_title": "Verified Raag Reference Library (40 Raags)",
+    "controls_title": "Manual Controls & Re-Analysis",
+    "run_button": "Run / Re-run Raag Intelligence"
+  },
+  "phase6": {
+    "header": "Multilingual Lyrics, Language Detection & Translation",
+    "sub": "Local Faster-Whisper transcription (EN/HI/GU), hallucination rejection, manual lyrics editor, direct CT2 NLLB-200 translation, lyrical sentiment & themes.",
+    "lang_independence": "Interface language, transcription language, and translation target language remain strictly independent.",
+    "overview_title": "Language Overview",
+    "studio_title": "Transcription Studio",
+    "editor_title": "Manual Lyrics Editor & Provenance",
+    "translation_title": "Translation Studio",
+    "sentiment_title": "Lyrical Intelligence & Acoustic vs. Lyrical Comparison",
+    "timeline_title": "Segment Language & Code-Switching Timeline",
+    "exports_title": "Subtitles & Text Exports (UTF-8)",
+    "run_transcribe": "Start Transcription",
+    "run_translate": "Translate Active Lyrics",
+    "run_nlp": "Analyze Sentiment & Themes on Active Lyrics",
+    "save_edits": "Save Corrected Lyrics",
+    "restore_machine": "Restore Machine Transcript"
+  },
+  "phase7": {
+    "header": "Music & Wellness Research Intelligence",
+    "sub": "Evidence-graded music & Raag literature explorer, explainable listening-context heuristics, and private library recommendations.",
+    "disclaimer": "This platform provides educational music analysis and research-informed listening suggestions. It does not provide medical diagnosis, treatment or guaranteed health benefits.",
+    "overview_title": "Wellness Research Overview",
+    "contexts_title": "Listening-Context Suitability (Uncalibrated Heuristic Scores)",
+    "explorer_title": "Verified Research Evidence Explorer (18 Studies)",
+    "raag_lib_title": "Raag Wellness Research Library (40-Raag Catalog)",
+    "prefs_title": "Optional Listening Preferences (Session Only • No Health Data Collected)",
+    "library_rec_title": "Recommended Library Tracks & Temporary Collections",
+    "methodology_title": "Evidence Grading Methodology & Research Limitations",
+    "refresh_button": "Run / Refresh Wellness Intelligence"
+  },
+  "reports": {
+    "header": "Analysis Reports & Export",
+    "subheader": "Download reproducible JSON and CSV reports matching exact dashboard measurements.",
+    "download_json": "Download JSON Report",
+    "download_csv": "Download CSV Summary",
+    "future_formats": "PDF and Excel (XLSX) report builders are scheduled for Phase 8."
+  },
+  "settings": {
+    "header": "Platform Settings & Privacy Controls",
+    "subheader": "Configure interface language, execution profile, AI module defaults, and manage temporary session data."
+  },
+  "phase8": {
+    "nav_account": "Account & Auth",
+    "nav_jobs": "Jobs, Batch & Playlists",
+    "nav_admin": "Admin Monitor",
+    "auth_header": "Account Authentication & Profile",
+    "auth_sub": "Sign in or register for persistent private audio libraries, background Celery analysis, and report history.",
+    "jobs_header": "Background Queue, Batch Uploads & Playlists",
+    "jobs_sub": "Monitor Celery jobs, submit multi-track batches, download batch workbooks, and organize persistent collections.",
+    "admin_header": "Platform Administration & Health Monitor",
+    "admin_sub": "Operational metrics, PostgreSQL/Redis/Celery availability, user account status controls, and non-sensitive audit logs.",
+    "download_pdf": "Generate & Download PDF Report",
+    "download_xlsx": "Generate & Download Excel (.xlsx)"
+  }
+}

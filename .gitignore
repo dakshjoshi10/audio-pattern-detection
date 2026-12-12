@@ -1,0 +1,64 @@
+# Virtual environments & Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Confidential specification document (must NOT be pushed to public Git)
+Audio_Pattern_Detection_Simple_Design.docx
+*.docx
+
+# Uploaded audio, temporary files, and user data
+uploads/
+tmp/
+temp/
+data/uploads/
+data/sessions/
+data/private_storage/
+data/transcripts/
+data/datasets/
+reports/generated/
+celerybeat-schedule*
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.pkl
+*.joblib
+*.aiff
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.aac
+
+# Model weights and caches
+models/weights/
+models/cache/
+.cache/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.safetensors
+*.h5
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+*.log

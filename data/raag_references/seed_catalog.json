@@ -1,0 +1,35 @@
+{
+  "catalog_status": "seed_reference_only",
+  "disclaimer": "This seed catalog is derived from Appendix B of the project specification for data modeling and educational reference. It is not a complete or authoritative taxonomy; entries require review by qualified Hindustani and Carnatic musicologists.",
+  "hindustani_examples": [
+    {"name": "Yaman", "thaat": "Kalyan", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Bhairavi", "thaat": "Bhairavi", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Bhairav", "thaat": "Bhairav", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Kafi", "thaat": "Kafi", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Bageshri", "thaat": "Kafi", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Malkauns", "thaat": "Bhairavi", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Darbari Kanada", "thaat": "Asavari", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Miyan Ki Todi", "thaat": "Todi", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Khamaj", "thaat": "Khamaj", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Desh", "thaat": "Khamaj", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Bihag", "thaat": "Bilawal", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Puriya", "thaat": "Marwa", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"},
+    {"name": "Marwa", "thaat": "Marwa", "tradition": "Hindustani", "review_status": "seed_pending_expert_review"}
+  ],
+  "carnatic_examples": [
+    {"name": "Mayamalavagowla", "melakarta": "15", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Shankarabharanam", "melakarta": "29", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Kalyani", "melakarta": "65", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Kharaharapriya", "melakarta": "22", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Todi", "melakarta": "8 (Hanumatodi)", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Bhairavi", "melakarta": "20 (Natabhairavi janya)", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Hamsadhwani", "melakarta": "29 (Shankarabharanam janya)", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Mohanam", "melakarta": "28 (Harikambhoji janya)", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Kambhoji", "melakarta": "28 (Harikambhoji janya)", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Abhogi", "melakarta": "22 (Kharaharapriya janya)", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Kapi", "melakarta": "22 (Kharaharapriya janya)", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Saveri", "melakarta": "15 (Mayamalavagowla janya)", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Charukesi", "melakarta": "26", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"},
+    {"name": "Anandabhairavi", "melakarta": "20 (Natabhairavi janya)", "tradition": "Carnatic", "review_status": "seed_pending_expert_review"}
+  ]
+}

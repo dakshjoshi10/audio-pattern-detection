@@ -1,0 +1,21 @@
+# Non-root lightweight Streamlit frontend container (communicates strictly over HTTP to Flask API)
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libsndfile1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -u 10002 apdui
+WORKDIR /app
+
+COPY requirements.txt requirements-backend.txt /app/
+RUN pip install --no-cache-dir streamlit>=1.38.0,<2.0.0 pandas>=2.1.0,<2.4.0 plotly>=5.22.0,<6.1.0 \
+    pydantic>=2.7.0,<3.0.0 python-dotenv>=1.0.1,<2.0.0 requests>=2.32.0,<3.0.0 \
+    openpyxl>=3.1.5,<4.0.0
+
+COPY --chown=apdui:apdui . /app/
+USER apdui
+EXPOSE 8501
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]

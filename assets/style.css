@@ -1,0 +1,183 @@
+/* Audio Pattern Detection - Premium Dark Navy & Charcoal Theme */
+
+:root {
+    --bg-primary: #0B1020;
+    --bg-surface: #12182B;
+    --bg-elevated: #18213A;
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --accent-purple: #7C5CFF;
+    --accent-teal: #14B8A6;
+    --text-primary: #E6ECF5;
+    --text-muted: #94A3B8;
+}
+
+.stApp {
+    background: radial-gradient(circle at 12% 8%, rgba(124, 92, 255, 0.10), transparent 38%),
+                radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.08), transparent 36%),
+                #0B1020;
+    color: var(--text-primary);
+}
+
+[data-testid="stSidebar"] {
+    background: #0D1326;
+    border-right: 1px solid var(--border-subtle);
+}
+
+.block-container {
+    padding-top: 1.6rem;
+    padding-bottom: 2.5rem;
+    max-width: 1360px;
+}
+
+/* Hide default Streamlit footer & header chrome clutter cleanly */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+
+/* Brand Hero Header */
+.apd-hero {
+    background: linear-gradient(135deg, rgba(18, 24, 43, 0.96), rgba(24, 33, 58, 0.88));
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-purple);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.apd-hero-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #F8FAFC;
+    margin: 0;
+}
+
+.apd-hero-subtitle {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+}
+
+/* KPI Metric Cards */
+.apd-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 0.8rem;
+}
+
+.apd-kpi-label {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.apd-kpi-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.apd-kpi-sub {
+    font-size: 0.78rem;
+    color: var(--accent-teal);
+    margin-top: 0.3rem;
+}
+
+/* Badges */
+.apd-badge {
+    display: inline-block;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.apd-badge-completed {
+    background: rgba(20, 184, 166, 0.16);
+    color: #5EEAD4;
+    border: 1px solid rgba(20, 184, 166, 0.35);
+}
+
+.apd-badge-partial {
+    background: rgba(245, 158, 11, 0.16);
+    color: #FCD34D;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.apd-badge-unconfigured {
+    background: rgba(124, 92, 255, 0.14);
+    color: #C4B5FD;
+    border: 1px solid rgba(124, 92, 255, 0.34);
+}
+
+.apd-badge-warning {
+    background: rgba(239, 68, 68, 0.14);
+    color: #FCA5A5;
+    border: 1px solid rgba(239, 68, 68, 0.34);
+}
+
+/* Safety & Info Callouts */
+.apd-callout {
+    background: rgba(18, 24, 43, 0.9);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-teal);
+    border-radius: 10px;
+    padding: 0.85rem 1.05rem;
+    font-size: 0.86rem;
+    color: #CBD5E1;
+    margin-bottom: 1rem;
+}
+
+.apd-section-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #F1F5F9;
+    margin: 0.8rem 0 0.5rem 0;
+    letter-spacing: -0.01em;
+}
+
+/* Sidebar Brand Box */
+.apd-sidebar-brand {
+    padding: 0.6rem 0.25rem 0.8rem 0.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 0.75rem;
+}
+
+.apd-sidebar-brand h2 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin: 0;
+    color: #F8FAFC;
+}
+
+.apd-sidebar-brand p {
+    font-size: 0.76rem;
+    color: var(--accent-teal);
+    margin: 0.2rem 0 0 0;
+}
+
+/* Streamlit Tabs styling */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0.4rem;
+    background: rgba(18, 24, 43, 0.6);
+    padding: 0.35rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    color: #94A3B8;
+}
+
+.stTabs [aria-selected="true"] {
+    background: rgba(124, 92, 255, 0.22) !important;
+    color: #F8FAFC !important;
+}
